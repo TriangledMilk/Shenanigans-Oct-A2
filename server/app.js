@@ -14,8 +14,28 @@ app.delete('/api/coin-items/:id', async (req, res, next) => {
     const { id } = req.params;
     await connectDatabase();
     const result = await CoinItem.findByIdAndDelete(id);
-    if (!result) return res.status(404).json({ error: 'Experience not found.' });
+    if (!result) return res.status(404).json({ error: 'Coin not found.' });
     res.status(204).end();
+  } catch (error) {
+    next(error);
+  }
+});
+
+// server side endpoint to edit a coin item
+app.put('/api/coin-items/:id', async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const {
+      name, circulation_or_bullion, Ag, weight_g, weight_toz, ASW_toz, number, production_run, description
+    } = req.body || {};
+    await connectDatabase();
+    const item = await CoinItem.findByIdAndUpdate(
+      id,
+      { name, circulation_or_bullion, Ag, weight_g, weight_toz, ASW_toz, number, production_run, description },
+      { new: true, runValidators: true }
+    );
+    if (!item) return res.status(404).json({ error: 'Coin not found.' });
+    res.json(item);
   } catch (error) {
     next(error);
   }

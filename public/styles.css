@@ -17,6 +17,10 @@ input:focus, textarea:focus, select:focus, button:focus-visible { outline: 3px s
 .years { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 button { background: #176050; color: white; border: 0; border-radius: 5px; padding: .7rem 1.2rem; font-weight: 700; cursor: pointer; }
 button:disabled { opacity: .65; cursor: wait; }
+.form-actions, .coin-actions { display: flex; gap: .75rem; }
+#cancel-edit { background: #52636e; }
+.coin-actions button { margin-top: .25rem; }
+.edit-button { background: #52636e; }
 #form-status { margin: .75rem 0 0; }
 .collection-header { border-bottom: 2px solid #176050; margin-bottom: 1.5rem; }
 .collection-header p:last-child { color: #52636e; }

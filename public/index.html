@@ -12,7 +12,7 @@
     <section class="panel" aria-labelledby="form-heading">
       <p class="eyebrow">Coin collection</p>
       <h1 id="form-heading">Add a coin</h1>
-      <p>Add a coin and its specifications to the shared collection.</p>
+      <p id="form-description">Add a coin and its specifications to the shared collection.</p>
       <form id="coin-form" novalidate>
         <div class="field">
           <label for="name">Name</label>
@@ -65,7 +65,10 @@
           <textarea id="description" name="description" rows="4" required maxlength="2000" aria-describedby="description-error"></textarea>
           <span class="error" id="description-error"></span>
         </div>
-        <button type="submit">Add coin</button>
+        <div class="form-actions">
+          <button type="submit">Add coin</button>
+          <button type="button" id="cancel-edit" hidden>Cancel edit</button>
+        </div>
         <p id="form-status" role="status" aria-live="polite"></p>
       </form>
     </section>
@@ -86,7 +89,10 @@
       <p class="coin-specs"></p>
       <p class="coin-run"></p>
       <p class="coin-description"></p>
-      <button class="delete-button" aria-label="Delete coin">Delete</button>
+      <div class="coin-actions">
+        <button class="edit-button" aria-label="Edit coin">Edit</button>
+        <button class="delete-button" aria-label="Delete coin">Delete</button>
+      </div>
     </article>
     
   </template>
