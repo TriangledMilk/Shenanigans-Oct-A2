@@ -21,6 +21,7 @@ app.delete('/api/coin-items/:id', async (req, res, next) => {
   }
 });
 
+// server side endpoint to get all coin items
 app.get('/api/coin-items', async (req, res, next) => {
   try {
     await connectDatabase();
@@ -31,6 +32,7 @@ app.get('/api/coin-items', async (req, res, next) => {
   }
 });
 
+// server side endpoint to create a new coin item
 app.post('/api/coin-items', async (req, res, next) => {
   try {
     const {
